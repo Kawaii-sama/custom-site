@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    @apply bg-blush-300/60;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[12.5px] uppercase tracking-[0.14em] text-blush-500 dark:text-blush-300;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply w-[18px] h-[2px] rounded-full bg-blush-500 dark:bg-blush-300;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
